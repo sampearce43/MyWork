@@ -1,0 +1,347 @@
+/* ──────────────────────────────────────────
+   Contact Box – Langridge Organic
+   ────────────────────────────────────────── */
+
+.contact-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 16px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0f7ee 0%, #e8f5e3 50%, #fafff8 100%);
+}
+
+.contact-box {
+  width: 100%;
+  max-width: 540px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.04),
+    0 12px 40px rgba(45, 106, 79, 0.12);
+  overflow: hidden;
+  transition: max-width 0.4s ease;
+}
+
+.contact-box.expanded {
+  max-width: 680px;
+}
+
+/* ── Steps ── */
+.contact-step {
+  padding: 40px 36px 44px;
+  animation: fadeSlideIn 0.3s ease;
+
+  @media (max-width: 600px) {
+    padding: 28px 20px 32px;
+  }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Back button ── */
+.contact-back {
+  background: none;
+  border: none;
+  color: #52796f;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 20px;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  &:hover {
+    color: #2d6a4f;
+  }
+}
+
+/* ── Header area ── */
+.contact-leaf-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.contact-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1b4332;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+
+.contact-subtitle {
+  font-size: 15px;
+  color: #52796f;
+  margin: 0 0 28px;
+  line-height: 1.5;
+}
+
+/* ── HOME: option buttons ── */
+.contact-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-option-btn {
+  display: grid;
+  grid-template-columns: 44px 1fr 24px;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  background: #f8faf7;
+  border: 2px solid #d8eddf;
+  border-radius: 14px;
+  padding: 18px 20px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+
+  &:hover {
+    border-color: #52796f;
+    background: #f0f9f1;
+    box-shadow: 0 4px 16px rgba(45, 106, 79, 0.12);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #2d6a4f;
+    outline-offset: 2px;
+  }
+}
+
+.contact-option-btn--green {
+  background: #f0f9f1;
+  border-color: #b7e4c7;
+
+  &:hover {
+    border-color: #2d6a4f;
+    background: #e8f5e3;
+  }
+}
+
+.option-icon {
+  font-size: 28px;
+  grid-row: 1 / 3;
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.option-label {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1b4332;
+  grid-row: 1;
+  grid-column: 2;
+  line-height: 1.2;
+}
+
+.option-desc {
+  font-size: 13px;
+  color: #74a98c;
+  grid-row: 2;
+  grid-column: 2;
+  margin-top: 3px;
+}
+
+.option-arrow {
+  font-size: 20px;
+  color: #52796f;
+  grid-row: 1 / 3;
+  grid-column: 3;
+  transition: transform 0.2s;
+
+  .contact-option-btn:hover & {
+    transform: translateX(4px);
+  }
+}
+
+/* ── GENERAL: detail cards ── */
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-detail-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #f8faf7;
+  border: 1.5px solid #d8eddf;
+  border-radius: 12px;
+  padding: 16px 20px;
+  text-decoration: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:not(.contact-detail-card--static):hover {
+    border-color: #52796f;
+    box-shadow: 0 4px 14px rgba(45, 106, 79, 0.1);
+  }
+}
+
+.detail-icon {
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.contact-detail-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #74a98c;
+}
+
+.detail-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1b4332;
+}
+
+/* ── BUSINESS: form ── */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2d6a4f;
+  letter-spacing: 0.02em;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  font-size: 15px;
+  color: #1b4332;
+  background: #f8faf7;
+  border: 1.5px solid #d0e8d8;
+  border-radius: 10px;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+  resize: vertical;
+
+  &::placeholder {
+    color: #a8c4b4;
+  }
+
+  &:focus {
+    border-color: #52796f;
+    box-shadow: 0 0 0 3px rgba(82, 121, 111, 0.15);
+  }
+}
+
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2352796f' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+/* ── Submit button ── */
+.contact-submit-btn {
+  margin-top: 6px;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #2d6a4f, #40916c);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: opacity 0.2s, box-shadow 0.2s, transform 0.15s;
+  box-shadow: 0 4px 14px rgba(45, 106, 79, 0.3);
+
+  &:hover {
+    opacity: 0.92;
+    box-shadow: 0 6px 20px rgba(45, 106, 79, 0.4);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #2d6a4f;
+    outline-offset: 2px;
+  }
+}
+
+.contact-submit-btn--outline {
+  background: transparent;
+  color: #2d6a4f;
+  border: 2px solid #2d6a4f;
+  box-shadow: none;
+
+  &:hover {
+    background: #f0f9f1;
+    box-shadow: none;
+  }
+}
+
+/* ── SUCCESS ── */
+.contact-success {
+  text-align: center;
+  padding: 60px 36px;
+}
+
+.success-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+  display: block;
+  animation: pop 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
