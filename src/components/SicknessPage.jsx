@@ -1,7 +1,96 @@
 import { useState } from 'react';
 import { useApp } from '../store.jsx';
-import { Stethoscope, Send, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { Stethoscope, Send, CheckCircle2, AlertTriangle, Download } from 'lucide-react';
 import { format } from 'date-fns';
+
+function downloadSicknessPDF(s, userName) {
+  const win = window.open('', '_blank');
+  win.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Sickness Form - ${userName}</title>
+      <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; color: #111; font-size: 14px; }
+        .header { border-bottom: 3px solid #2d6a4f; padding-bottom: 16px; margin-bottom: 28px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .logo { font-size: 20px; font-weight: 800; color: #1b4332; }
+        .logo span { font-size: 13px; font-weight: 400; color: #6b7280; display: block; }
+        h1 { font-size: 22px; color: #1b4332; margin: 0 0 24px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+        .field { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 14px; }
+        .field label { font-size: 11px; color: #6b7280; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+        .field p { margin: 0; font-weight: 600; font-size: 14px; }
+        .full { grid-column: 1 / -1; }
+        .badges { display: flex; gap: 8px; margin-top: 16px; }
+        .badge { background: #d1fae5; color: #065f46; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .badge.amber { background: #fef3c7; color: #92400e; }
+        .footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 12px; color: #9ca3af; display: flex; justify-content: space-between; }
+        .status { background: ${s.status === 'acknowledged' ? '#d1fae5' : '#fef3c7'}; color: ${s.status === 'acknowledged' ? '#065f46' : '#92400e'}; padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 13px; display: inline-block; margin-bottom: 20px; }
+        @media print { body { margin: 20px; } }
+      </style>
+    </head>
+    <body>
+      <div class="header">
+        <div class="logo">Langridge Organic<span>HR Portal</span></div>
+        <div style="font-size:12px;color:#6b7280;">Form ID: SICK-${s.id}<br/>Submitted: ${format(new Date(s.submittedAt + 'T12:00:00'), 'd MMMM yyyy')}</div>
+      </div>
+      <h1>Sickness Absence Form</h1>
+      <div class="status">${s.status === 'acknowledged' ? '✓ Acknowledged by Manager' : '⏳ Pending Review'}</div>
+      <div class="grid">
+        <div class="field">
+          <label>Employee Name</label>
+          <p>${userName}</p>
+        </div>
+        <div class="field">
+          <label>Reason for Absence</label>
+          <p>${s.reason}</p>
+        </div>
+        <div class="field">
+          <label>First Day Absent</label>
+          <p>${format(new Date(s.startDate + 'T12:00:00'), 'd MMMM yyyy')}</p>
+        </div>
+        <div class="field">
+          <label>Last Day Absent</label>
+          <p>${format(new Date(s.endDate + 'T12:00:00'), 'd MMMM yyyy')}</p>
+        </div>
+        <div class="field">
+          <label>Return to Work Date</label>
+          <p>${format(new Date(s.returnDate + 'T12:00:00'), 'd MMMM yyyy')}</p>
+        </div>
+        <div class="field">
+          <label>Doctor Visited</label>
+          <p>${s.doctorVisit ? 'Yes' : 'No'}</p>
+        </div>
+        <div class="field full">
+          <label>Symptoms / Details</label>
+          <p style="font-weight:400">${s.symptoms}</p>
+        </div>
+        ${s.doctorNotes ? `<div class="field full"><label>Doctor's Notes</label><p style="font-weight:400">${s.doctorNotes}</p></div>` : ''}
+      </div>
+      <div class="badges">
+        ${s.contactedManager ? '<span class="badge">Manager notified on first day</span>' : '<span class="badge amber">Manager not notified on first day</span>'}
+        ${s.doctorVisit ? '<span class="badge">Doctor visited</span>' : ''}
+      </div>
+      <div style="margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+        <div>
+          <div style="border-bottom:1px solid #111;margin-bottom:6px;height:40px;"></div>
+          <div style="font-size:12px;color:#6b7280;">Employee Signature &amp; Date</div>
+        </div>
+        <div>
+          <div style="border-bottom:1px solid #111;margin-bottom:6px;height:40px;"></div>
+          <div style="font-size:12px;color:#6b7280;">Manager Signature &amp; Date</div>
+        </div>
+      </div>
+      <div class="footer">
+        <span>Langridge Organic HR Portal &copy; ${new Date().getFullYear()}</span>
+        <span>Printed: ${format(new Date(), 'd MMMM yyyy, HH:mm')}</span>
+      </div>
+      <script>window.onload = () => { window.print(); }</script>
+    </body>
+    </html>
+  `);
+  win.document.close();
+}
 
 const SICKNESS_REASONS = [
   'Cold / Flu', 'Gastrointestinal illness', 'Migraine / Headache',
@@ -143,9 +232,17 @@ export default function SicknessPage() {
                       {s.doctorVisit && <span className="badge badge-gray">Doctor visited</span>}
                     </div>
                   </div>
-                  <span className={`badge ${s.status === 'acknowledged' ? 'badge-green' : 'badge-amber'}`}>
-                    {s.status === 'acknowledged' ? 'Acknowledged' : 'Pending'}
-                  </span>
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
+                    <span className={`badge ${s.status === 'acknowledged' ? 'badge-green' : 'badge-amber'}`}>
+                      {s.status === 'acknowledged' ? 'Acknowledged' : 'Pending'}
+                    </span>
+                    <button
+                      onClick={() => downloadSicknessPDF(s, currentUser.name)}
+                      style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, color: 'var(--green)', background: 'none', padding: 0, fontWeight: 600 }}
+                    >
+                      <Download size={13} /> Download PDF
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}

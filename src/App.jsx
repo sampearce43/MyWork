@@ -8,6 +8,7 @@ import HolidayRequest from './components/HolidayRequest';
 import HolidayCalendar from './components/HolidayCalendar';
 import SicknessPage from './components/SicknessPage';
 import AdminView from './components/AdminView';
+import FireRollCall from './components/FireRollCall';
 
 function AppContent() {
   const { currentUser } = useApp();
@@ -23,6 +24,7 @@ function AppContent() {
       {page === 'holiday-calendar' && <HolidayCalendar />}
       {page === 'sickness' && <SicknessPage />}
       {page === 'admin' && currentUser.role === 'manager' && <AdminView />}
+      {page === 'fire' && currentUser.role === 'manager' && <FireRollCall />}
     </Layout>
   );
 }

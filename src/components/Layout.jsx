@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useApp } from '../store.jsx';
-import { Clock, Calendar, Leaf, LogOut, LayoutDashboard, Stethoscope, CalendarDays, Menu, X, Users, ChevronRight } from 'lucide-react';
+import { Clock, Calendar, Leaf, LogOut, LayoutDashboard, Stethoscope, CalendarDays, Menu, X, Users, ChevronRight, FlameKindling } from 'lucide-react';
 
 const NAV = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -12,6 +12,7 @@ const NAV = [
 
 const MANAGER_NAV = [
   { id: 'admin', label: 'Manager View', icon: Users },
+  { id: 'fire', label: 'Fire Roll Call', icon: FlameKindling },
 ];
 
 export default function Layout({ page, setPage, children }) {
