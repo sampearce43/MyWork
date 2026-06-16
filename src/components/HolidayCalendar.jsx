@@ -92,17 +92,21 @@ export default function HolidayCalendar() {
     return rows;
   }
 
+  const usersWithHolidays = users.filter(u =>
+    approvedHolidays.some(h => h.userId === u.id)
+  );
+
   return (
     <div>
-      <h1 className="page-title">Holiday Calendar</h1>
-      <p className="page-subtitle">View all approved team holidays</p>
+      <h1 className="page-title">Team Holiday Calendar</h1>
+      <p className="page-subtitle">See who's off and when</p>
 
-      {/* Legend */}
+      {/* Legend — only show people who have approved holidays */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 20 }}>
-        {users.map((u, i) => (
-          <div key={u.id} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
-            <div style={{ width: 12, height: 12, borderRadius: 3, background: COLORS[i % COLORS.length] }} />
-            {u.name}
+        {usersWithHolidays.map(u => (
+          <div key={u.id} style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'white', border: '1px solid var(--border)', borderRadius: 20, padding: '5px 12px' }}>
+            <div style={{ width: 10, height: 10, borderRadius: '50%', background: userColor(u.id), flexShrink: 0 }} />
+            <span style={{ fontSize: 13, fontWeight: 500 }}>{u.name}</span>
           </div>
         ))}
       </div>
@@ -134,32 +138,6 @@ export default function HolidayCalendar() {
             <tbody>{renderCalendar()}</tbody>
           </table>
         </div>
-      </div>
-
-      {/* Upcoming list */}
-      <div className="card" style={{ padding: 24, marginTop: 24 }}>
-        <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 16, color: 'var(--accent)' }}>All Approved Holidays</h2>
-        {approvedHolidays.length === 0 ? (
-          <p style={{ color: 'var(--text-muted)' }}>No approved holidays.</p>
-        ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            {[...approvedHolidays].sort((a, b) => a.startDate.localeCompare(b.startDate)).map(h => {
-              const user = getUser(h.userId);
-              return (
-                <div key={h.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 0', borderBottom: '1px solid var(--border)' }}>
-                  <div style={{ width: 10, height: 10, borderRadius: '50%', background: userColor(h.userId), flexShrink: 0 }} />
-                  <div style={{ flex: 1 }}>
-                    <span style={{ fontWeight: 600 }}>{user?.name}</span>
-                    <span style={{ color: 'var(--text-muted)', marginLeft: 10, fontSize: 13 }}>
-                      {format(parseISO(h.startDate), 'd MMM yyyy')} — {format(parseISO(h.endDate), 'd MMM yyyy')} · {h.days} day{h.days !== 1 ? 's' : ''}
-                    </span>
-                  </div>
-                  {h.reason && <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{h.reason}</span>}
-                </div>
-              );
-            })}
-          </div>
-        )}
       </div>
     </div>
   );

@@ -48,20 +48,6 @@ export default function HolidayRequest() {
       <h1 className="page-title">Holiday Request</h1>
       <p className="page-subtitle">Request time off and view your holiday history</p>
 
-      {/* Allowance bar */}
-      <div className="card" style={{ padding: 20, marginBottom: 24 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-          <span style={{ fontWeight: 600 }}>Holiday Allowance</span>
-          <span style={{ fontWeight: 700, color: 'var(--accent)' }}>{remaining} days remaining</span>
-        </div>
-        <div style={{ background: 'var(--border)', borderRadius: 8, height: 10, overflow: 'hidden' }}>
-          <div style={{ background: 'var(--green)', height: '100%', width: `${Math.min((used / currentUser.holidayAllowance) * 100, 100)}%`, borderRadius: 8, transition: 'width 0.3s' }} />
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontSize: 12, color: 'var(--text-muted)' }}>
-          <span>{used} used</span>
-          <span>{currentUser.holidayAllowance} total days</span>
-        </div>
-      </div>
 
       {/* Request form */}
       <div className="card" style={{ padding: 24, marginBottom: 28 }}>

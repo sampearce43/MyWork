@@ -47,15 +47,6 @@ export default function Dashboard({ setPage }) {
           actionLabel="Go to Clock"
         />
         <StatCard
-          icon={<Calendar size={20} color="var(--green)" />}
-          bg="var(--green-pale)"
-          label="Holiday Remaining"
-          value={<span style={{ fontSize: 22, fontWeight: 800, color: 'var(--accent)' }}>{remaining} <span style={{ fontSize: 13, fontWeight: 400, color: 'var(--text-muted)' }}>days</span></span>}
-          sub={`${used} used of ${currentUser.holidayAllowance}`}
-          action={() => setPage('holiday-request')}
-          actionLabel="Request Holiday"
-        />
-        <StatCard
           icon={<AlertCircle size={20} color="var(--amber)" />}
           bg="var(--amber-pale)"
           label="Pending Requests"
