@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useApp } from '../store.jsx';
-import { Clock, Calendar, Leaf, LogOut, LayoutDashboard, Stethoscope, CalendarDays, Menu, X, Users, ChevronRight, FlameKindling } from 'lucide-react';
+import { Clock, Calendar, Leaf, LogOut, LayoutDashboard, Stethoscope, CalendarDays, Menu, X, Users, ChevronRight, FlameKindling, Car } from 'lucide-react';
 
 const NAV = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -8,6 +8,7 @@ const NAV = [
   { id: 'holiday-request', label: 'Holiday Request', icon: Calendar },
   { id: 'holiday-calendar', label: 'Holiday Calendar', icon: CalendarDays },
   { id: 'sickness', label: 'Sickness Form', icon: Stethoscope },
+  { id: 'driver-incident', label: 'Incident Report', icon: Car },
 ];
 
 const MANAGER_NAV = [

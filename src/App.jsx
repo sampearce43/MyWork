@@ -9,6 +9,7 @@ import HolidayCalendar from './components/HolidayCalendar';
 import SicknessPage from './components/SicknessPage';
 import AdminView from './components/AdminView';
 import FireRollCall from './components/FireRollCall';
+import DriverIncidentPage from './components/DriverIncidentPage';
 
 function AppContent() {
   const { currentUser } = useApp();
@@ -25,6 +26,7 @@ function AppContent() {
       {page === 'sickness' && <SicknessPage />}
       {page === 'admin' && currentUser.role === 'manager' && <AdminView />}
       {page === 'fire' && currentUser.role === 'manager' && <FireRollCall />}
+      {page === 'driver-incident' && <DriverIncidentPage />}
     </Layout>
   );
 }
